@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Наши магазины</h1>
+        {% if current_user.is_authenticated and current_user.is_admin %}
+            <a class="btn btn-outline-dark" href="/add_store" role="button">Добавить магазин</a>
+        {% endif %}
+    </div>
+
+    {% if stores %}
+        <div class="row g-3">
+            {% for store in stores %}
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ store.sity }}</h5>
+                            <p class="card-text mb-1"><strong>Адрес:</strong> {{ store.address }}</p>
+                            <p class="card-text text-muted"><strong>День завоза:</strong> {{ store.update }}</p>
+                            {% if current_user.is_authenticated and current_user.is_admin %}
+                                <a class="btn btn-sm btn-outline-danger mt-2" href="/delete_store{{ store.id }}" role="button">Удалить магазин</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-secondary">Список магазинов пока пуст.</div>
+    {% endif %}
+</div>
+{% endblock %}
